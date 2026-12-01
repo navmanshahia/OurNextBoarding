@@ -1,0 +1,68 @@
+/* Scope to member pages; the legacy main>section:not(.hero) rule otherwise paints a white hero. */
+body main .priv-hero,body main .passport-hero,body main .member-hero{background:#173b30;color:#fffaf0;border:1px solid #927d52;box-shadow:0 20px 50px #15382d19}
+body main :is(.priv-hero,.passport-hero,.member-hero) :is(h1,h2,h3,p,small){color:#fffaf0}
+body main :is(.priv-hero,.passport-hero,.member-hero) :is(.eyebrow,.member-kicker){color:#e5c98d}
+body main :is(.priv-hero,.passport-hero) .btn{color:#173b30;background:#fffaf0;border-color:#fffaf0}
+body main .passport-hero form{background:#fff;color:#173b30}
+.member-experience{max-width:1320px;margin:0 auto;min-width:0;color:#173b30}
+body main .member-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:clamp(12px,3vw,48px);overflow:hidden;padding:clamp(24px,5vw,66px);margin:0 0 18px;border-radius:20px;background:radial-gradient(ellipse at 82% 25%,#32634c 0%,#173b30 45%,#102b23 100%);min-height:0}
+.member-hero::before{content:"";position:absolute;z-index:-1;right:-160px;top:-240px;width:620px;height:620px;border:1px solid #e2c78f25;border-radius:50%;box-shadow:0 0 0 50px #e2c78f0a,0 0 0 100px #e2c78f0a;pointer-events:none}
+.member-copy{position:relative;z-index:1;min-width:0}
+body main .member-hero h1{font-family:Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.045em;font-size:clamp(40px,5.3vw,76px);margin:18px 0}
+body main .member-hero h1 em{color:#e5c98d;font-weight:400}
+body main .member-hero p{font-size:clamp(15px,1.5vw,18px);max-width:480px;line-height:1.65;color:#e4ede5;margin:12px 0 24px}
+.member-kicker{display:block;font:700 11px/1.4 system-ui,sans-serif;letter-spacing:.15em;color:#836835;text-transform:uppercase}
+.member-actions{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
+body main .member-button{display:inline-flex;gap:18px;align-items:center;background:#f7e8c8;color:#193b30;text-decoration:none;padding:13px 20px;border-radius:8px;font-size:14px;font-weight:700;transition:transform .2s,background .2s}
+body main .member-button:hover{background:#fff6e5;transform:translateY(-2px)}
+body main .member-secondary{color:#fffaf0;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.member-art{min-width:0;display:grid;justify-items:center;position:relative;align-self:center}
+.member-art img{display:block;width:100%;max-width:440px;height:auto;filter:drop-shadow(0 16px 18px #081b1770);animation:onb-float 6s ease-in-out infinite}
+.member-art-caption{font:600 9px/1.5 system-ui,sans-serif;letter-spacing:.18em;color:#e4cc9d;text-align:center}
+.member-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #e2dac9;background:#fffdf8;border-radius:12px;margin:18px 0 40px;overflow:hidden}
+.member-strip>div{padding:clamp(14px,2.4vw,25px);display:grid;gap:4px;min-width:0}
+.member-strip>div+div{border-left:1px solid #e2dac9}
+.member-strip span{font-size:10px;letter-spacing:.12em;font-weight:700;color:#806b42}
+.member-strip strong{font-family:Georgia,serif;font-size:clamp(18px,2.5vw,28px);font-weight:400;overflow-wrap:anywhere}
+.member-strip small{color:#55665c}
+.member-heading{margin:40px 0 18px}
+body main .member-heading h2,body main .member-calculator h2,body main .member-terms h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.025em;font-size:clamp(25px,3vw,42px);line-height:1.15;color:#173b30;margin:8px 0}
+.member-heading p,.member-calculator p,.member-terms p{color:#53645b;line-height:1.65}
+.member-tiers,.member-bonuses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:14px;margin:0 0 30px}
+body main .member-tiers .member-tier,body main .member-bonuses article{margin:0;padding:20px;border:1px solid #e2dac9;border-radius:12px;background:#fffdf8;box-shadow:0 5px 18px #193b3008;min-width:0;transition:transform .22s,border-color .22s,box-shadow .22s}
+body main .member-tiers .member-tier:hover,body main .member-bonuses article:hover{transform:translateY(-4px);border-color:#a98b54;box-shadow:0 12px 25px #193b3011}
+.member-tier-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.member-medallion{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border:1px solid #c7aa75;border-radius:50%;background:#f2e6cc;color:#806231;font-size:20px}
+.member-tier:nth-child(2) .member-medallion{background:#edf0ed;border-color:#a3b1aa;color:#526e64}
+.member-tier:nth-child(3) .member-medallion{background:#f6e4b9;border-color:#bb944c;color:#805c20}
+.member-tier:nth-child(4) .member-medallion{background:#e2ebe9;border-color:#78958c;color:#345f53}
+.member-tier:nth-child(5) .member-medallion{background:#173b30;border-color:#c7aa75;color:#efdba9}
+.member-tier h3{font:400 clamp(17px,1.8vw,22px)/1.25 Georgia,serif;color:#173b30;margin:16px 0 10px}
+.member-tier .member-figure{display:block;font-size:clamp(23px,2.6vw,34px);color:#173b30;line-height:1.25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.member-tier>span:not(.member-kicker),.member-tier p,.member-bonuses small{display:block;font-size:13px;color:#53645b}
+.member-rule{height:1px;background:#e2dac9;margin:16px 0 8px}
+.member-bonuses strong{display:block;font-size:clamp(22px,2.4vw,30px);margin:10px 0;color:#173b30}
+body main .member-calculator{scroll-margin-top:100px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,50px);align-items:center;background:#fffdf8;border:1px solid #ded5c3;border-radius:18px;padding:clamp(20px,4vw,45px);margin:40px 0 24px;box-shadow:0 10px 30px #193b300c}
+body main .member-form{display:grid;gap:9px;max-width:none;margin:20px 0 0;padding:0;background:transparent;box-shadow:none;border:0}
+.member-form label{font-weight:600;font-size:13px;color:#173b30}
+.member-form input{width:100%;box-sizing:border-box;background:white;color:#173b30;border:1px solid #c8d1c9;border-radius:8px;padding:12px;font-size:17px}
+.member-form button{background:#173b30;color:white;border-radius:8px;margin-top:6px}
+.member-result{display:grid;gap:12px;min-width:0;background:#173b30;color:#fffaf0;border:1px solid #b79c64;border-radius:14px;padding:clamp(20px,3vw,34px)}
+.member-result .member-kicker{color:#e6c98f}
+.member-big{font-size:clamp(28px,4vw,48px);line-height:1.15;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;color:#fff6df}
+.member-result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr));gap:12px;border-top:1px solid #e6c98f44;padding-top:12px}
+.member-result-grid strong,.member-result-grid small{display:block;overflow-wrap:anywhere}
+.member-result-grid small,.member-result small{color:#dfdac9}
+.member-result-grid strong{margin-top:6px;font-size:17px}
+.member-experience progress{width:100%;height:10px;accent-color:#b89653;border:0;border-radius:12px;overflow:hidden;background:#e8e4d7}
+.member-result progress{background:#ffffff30}
+.member-experience progress::-webkit-progress-bar{background:transparent;border-radius:12px}
+.member-experience progress::-webkit-progress-value{background:#b89653;border-radius:12px;transition:width .35s ease}
+.member-experience progress::-moz-progress-bar{background:#b89653;border-radius:12px}
+body main .member-terms{background:#f7f4ec;border:1px solid #e2dac9;border-radius:12px;padding:clamp(18px,3vw,28px);box-shadow:none}
+.member-experience a:focus-visible,.member-experience button:focus-visible,.member-experience input:focus-visible{outline:3px solid #b89653;outline-offset:3px}
+@keyframes onb-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes onb-member-enter{from{transform:translateY(9px);opacity:.85}to{transform:translateY(0);opacity:1}}
+.member-hero .member-copy{animation:onb-member-enter .55s ease-out both}
+@media(max-width:760px){body main .member-hero,body main .member-calculator{grid-template-columns:minmax(0,1fr)}.member-art img{max-width:280px}.member-strip{grid-template-columns:1fr}.member-strip>div+div{border-left:0;border-top:1px solid #e2dac9}.member-strip{margin-bottom:25px}.member-heading{margin-top:28px}.member-tiers,.member-bonuses{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}.member-actions{gap:14px}.member-tier{padding:14px}}
+@media(prefers-reduced-motion:reduce){.member-experience *,.member-experience *::before{animation:none!important;transition:none!important}.member-experience article:hover,.member-experience .member-button:hover{transform:none!important}}
