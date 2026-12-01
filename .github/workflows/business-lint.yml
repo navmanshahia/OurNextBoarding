@@ -19,3 +19,28 @@ jobs:
         run: php tests/plan-validation.php
       - name: Partner privilege calculation checks
         run: php tests/privileges-validation.php
+      - name: Incentive calculation checks
+        run: php tests/incentive-validation.php
+  incentive-integration:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: fixture-only-password
+          MYSQL_DATABASE: onb_incentive_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Isolated MySQL incentive fixture
+        env:
+          ONB_TEST_DSN: mysql:host=127.0.0.1;port=3306;dbname=onb_incentive_test;charset=utf8mb4
+          ONB_TEST_USER: root
+          ONB_TEST_PASSWORD: fixture-only-password
+        run: php tests/incentive-integration.php
