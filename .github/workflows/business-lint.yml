@@ -12,4 +12,8 @@ jobs:
       - name: PHP syntax
         run: find public private -type f -name '*.php' -print0 | xargs -0 -n 1 php -l
       - name: JavaScript syntax
-        run: node --check public/app.js
+        run: |
+          node --check public/app.js
+          node --check public/plan.js
+      - name: Plan request and quote calculation checks
+        run: php tests/plan-validation.php
