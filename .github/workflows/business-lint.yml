@@ -17,3 +17,5 @@ jobs:
           node --check public/plan.js
       - name: Plan request and quote calculation checks
         run: php tests/plan-validation.php
+      - name: Partner privilege calculation checks
+        run: php tests/privileges-validation.php
