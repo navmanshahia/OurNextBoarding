@@ -6,7 +6,7 @@ function q($sql,$args=[]){global $db;$s=$db->prepare($sql);$s->execute($args);re
 function p($key){return trim((string)($_POST[$key]??''));}
 function go($page){throw new LogicException('redirect:'.$page);}
 function assertOnb($v,$msg){if(!$v)throw new RuntimeException($msg);}
-foreach(explode(';',file_get_contents(__DIR__.'/../schema.sql')) as $sql)if(trim($sql)!=='')$db->exec($sql);
+foreach(file(__DIR__.'/../schema.sql',FILE_IGNORE_NEW_LINES|FILE_SKIP_EMPTY_LINES) as $sql)$db->exec($sql);
 foreach(['agent-module','booking-module','growth-module','departure-module','customer-rewards','plan-module','privileges-module','incentives-module'] as $m)require __DIR__.'/../public/'.$m.'.php';
 require __DIR__.'/../private/security.php';
 agentSetup();agentExtrasSetup();bookingSetup();bookingPolicySetup();growthSetup();departureSetup();depCheckoutSetup();rewardSetup();privilegesSetup();incentiveSetup();securitySetup($db);
