@@ -51,3 +51,13 @@ body .onb-discover .onb-hero-copy{animation:onb-content-in .55s ease-out both}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){body .onb-discover .onb-trip:hover{transform:perspective(1000px) translateY(-5px) rotateX(1deg);box-shadow:0 18px 35px #173b301a}body .onb-discover .onb-trip:hover .onb-thumb img{transform:scale(1.045)}}
 @media(max-width:900px){body header:has(.onb-main-nav){flex-wrap:wrap}body header:has(.onb-main-nav) .menu-toggle{display:inline-flex;width:auto;margin-left:auto;background:#173b30;color:#fff;border-radius:8px;padding:10px 14px}body header:has(.menu-toggle) .onb-main-nav{display:none;width:100%;padding:6px 0 12px;align-items:stretch;gap:8px}body header:has(.menu-toggle) .onb-main-nav.is-open{display:flex;flex-direction:column;align-items:stretch}body header .onb-main-nav>a,body header .onb-main-nav summary{padding:10px 12px}body header .onb-menu-links{position:static;min-width:0;box-shadow:none;margin-top:4px;border-radius:8px}body header .onb-account-group .onb-menu-links{max-height:none}body .workspace .onb-side{display:block;position:static;width:auto;max-height:none;overflow:visible}.workspace .onb-side-group .onb-menu-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}}
 @media(prefers-reduced-motion:reduce){.onb-main-nav *, .onb-discover *{animation:none!important;transition:none!important;scroll-behavior:auto!important}.onb-trip:hover,.onb-thumb img:hover{transform:none!important}}
+
+/* Navigation already has its own chevron; suppress the legacy accordion +/- pseudo-element. */
+body header .onb-nav-group > summary::after,
+body .onb-side-group > summary::after{content:none;display:none}
+body header .onb-nav-group > summary::marker,
+body .onb-side-group > summary::marker{content:""}
+body header .onb-nav-group > summary{gap:8px}
+body header .onb-nav-group > summary > .onb-chevron{width:7px;height:7px;margin:0 2px 3px 0;border-right-width:1.5px;border-bottom-width:1.5px}
+body header .onb-nav-group[open] > summary > .onb-chevron{margin-bottom:0;margin-top:3px}
+@media(prefers-reduced-motion:reduce){.onb-chevron{transition:none}}
