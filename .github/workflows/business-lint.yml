@@ -18,6 +18,7 @@ jobs:
           node --check public/member-experience.js
           node --check public/experience.js
           node --check public/journey-insights.js
+          node --check public/invoice-design.js
       - name: Plan request and quote calculation checks
         run: php tests/plan-validation.php
       - name: Partner privilege calculation checks
@@ -28,6 +29,8 @@ jobs:
         run: php tests/experience-validation.php
       - name: Route and email design checks
         run: php tests/journey-insights-validation.php
+      - name: Private offer and invoice checks
+        run: php tests/offers-invoice-validation.php
   incentive-integration:
     runs-on: ubuntu-latest
     services:

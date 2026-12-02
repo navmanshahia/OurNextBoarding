@@ -3,7 +3,7 @@
 function onbPromoDesign(array $d):array{
  $theme=$d['theme']??'offer';if(!in_array($theme,['offer','departure','newsletter'],true))throw new RuntimeException('Invalid email template.');
  $heading=trim((string)($d['heading']??''));if(strlen($heading)>150)throw new RuntimeException('Email heading is too long.');
- $url=(string)($d['url']??'');if($url&&!preg_match('~^https://ournextboarding\.com/\?page=(?:trip&id=[1-9][0-9]*|plan_trip|trips|departures)&utm_source=onb_email$~D',$url))throw new RuntimeException('Invalid promotional link.');
+ $url=(string)($d['url']??'');if($url&&!preg_match('~^https://ournextboarding\.com/\?page=(?:trip&id=[1-9][0-9]*|plan_trip|trips|departures|my_offers)&utm_source=onb_email$~D',$url))throw new RuntimeException('Invalid promotional link.');
  $image=(string)($d['image']??'');$p=parse_url($image);if($image&&(!$p||($p['scheme']??'')!=='https'||!in_array($p['host']??'',['images.unsplash.com','ournextboarding.com','www.ournextboarding.com'],true)||isset($p['user'])||isset($p['port'])||strlen($image)>1000))throw new RuntimeException('Unsupported promotional image.');
  return ['theme'=>$theme,'heading'=>$heading,'url'=>$url,'image'=>$image];
 }
