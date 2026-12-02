@@ -86,7 +86,7 @@ function onbPremiumSearchForm(string $kind): void {
 }
 function onbPremiumHero(string $kind): void {
     $hotel=$kind==='hotels';
-    echo '<section class="onb-travel-hero '.($hotel?'onb-hero-hotels':'onb-hero-flights').'"><div class="onb-hero-copy"><span class="onb-kicker">OUR NEXT BOARDING / DISCOVER THE WORLD</span><h1>'.($hotel?'Stay somewhere<br>extraordinary.':'The world is<br>within reach.').'</h1><p>'.($hotel?'Find a stay that feels like part of the journey.':'Find your next departure, on your terms.').'</p><nav class="onb-travel-tabs" aria-label="Travel products"><a '.(!$hotel?'aria-current="page" ':'').'href="?page=flights">✈ Flights</a><a '.($hotel?'aria-current="page" ':'').'href="?page=hotels">▤ Hotels</a></nav></div></section>';
+    echo '<section class="onb-travel-hero '.($hotel?'onb-hero-hotels':'onb-hero-flights').'"><div class="onb-hero-copy"><span class="onb-kicker">OUR NEXT BOARDING</span><h1>'.($hotel?'Find your<br>next stay.':'Search and<br>compare flights.').'</h1><p>'.($hotel?'Search accommodation by destination and dates.':'Compare available flight options for your travel dates.').'</p><nav class="onb-travel-tabs" aria-label="Travel products"><a '.(!$hotel?'aria-current="page" ':'').'href="?page=flights">✈ Flights</a><a '.($hotel?'aria-current="page" ':'').'href="?page=hotels">▤ Hotels</a></nav></div></section>';
 }
 function onbPremiumFilters(string $kind): void {
     echo '<aside class="onb-filter-panel"><details open><summary>Refine results</summary><div class="onb-filter-controls"><label>Sort by<select data-sort><option value="price">Lowest price</option>'.($kind==='flights'?'<option value="duration">Shortest known duration</option>':'').'</select></label><label>Maximum total (CAD)<input type="number" min="0" step="1" data-max-price placeholder="Any price"></label>';
@@ -107,7 +107,7 @@ function onbPremiumFlightTimeline(array $legs,array $journey=[]): void {
 }
 function onbPremiumResults(string $kind,array $search): void {
     $r=$search['response'];$summary=$search['summary'];$count=0;
-    echo '<section class="onb-results-head"><span class="onb-kicker">CURATED BY YOUR SEARCH</span><h2>Explore available '.($kind==='hotels'?'stays':'flights').'</h2><p>'.h($summary).'</p><small>Supplier estimates · Confirm final price, availability and terms before payment.</small></section><div class="onb-results-layout">';
+    echo '<section class="onb-results-head"><span class="onb-kicker">SEARCH RESULTS</span><h2>Explore available '.($kind==='hotels'?'stays':'flights').'</h2><p>'.h($summary).'</p><small>Supplier estimates · Confirm final price, availability and terms before payment.</small></section><div class="onb-results-layout">';
     onbPremiumFilters($kind);echo '<div class="onb-results-main"><p role="status" data-result-count></p><div class="onb-travel-results" data-results>';
     if($kind==='hotels'){
         $_SESSION['onb_hotel_offers']=[];$hotels=[];
@@ -160,7 +160,7 @@ function onbCheckoutProgress(array $s): void {
 function onbCheckoutHeader(string $kind,array $s,bool $allowed): void {
     $hotel=$kind==='hotel';$confirmed=($s['state']??'')==='CONFIRMED';
     $title=$confirmed?'Your reservation':(!empty($s['checkout_id'])?'Complete your booking':($allowed?'Make it yours.':'Review your '.($hotel?'stay.':'flight.')));
-    echo '<div class="onb-checkout-head"><a class="onb-checkout-back" href="?page='.($hotel?'hotels':'flights').'">← Back to '.($hotel?'stays':'flights').'</a><div class="onb-checkout-heading"><div><span class="onb-kicker">YOUR NEXT JOURNEY / '.($hotel?'HOTELS':'FLIGHTS').'</span><h1>'.h($title).'</h1><p>'.($confirmed?'Your reservation details are below.':'Review the details before completing your reservation.').'</p></div><span class="onb-checkout-trust">Private checkout</span></div>';
+    echo '<div class="onb-checkout-head"><a class="onb-checkout-back" href="?page='.($hotel?'hotels':'flights').'">← Back to '.($hotel?'stays':'flights').'</a><div class="onb-checkout-heading"><div><span class="onb-kicker">'.($hotel?'HOTELS':'FLIGHTS').'</span><h1>'.h($title).'</h1><p>'.($confirmed?'Your reservation details are below.':'Review the details before completing your reservation.').'</p></div><span class="onb-checkout-trust">Private checkout</span></div>';
     $step=$confirmed?3:(!empty($s['checkout_id'])?2:1);
     echo '<ol class="onb-checkout-steps" aria-label="Booking progress">';
     foreach(['Review & traveller details','Secure payment','Confirmation'] as $i=>$label)echo '<li '.($i+1===$step?'aria-current="step"':'').' class="'.($i+1<$step?'done':'').'"><span>'.($i+1<$step?'✓':$i+1).'</span>'.h($label).'</li>';
@@ -175,7 +175,7 @@ function onbCheckoutPrice(array $s,string $kind): void {
 function onbCheckoutUnavailable(string $kind,array $s,bool $admin): void {
     global $c;
     $hotel=$kind==='hotel';
-    echo '<section class="onb-checkout-card onb-checkout-availability"><span class="onb-kicker">BOOKING OPTIONS</span><h2>Reserve with our travel team</h2><p>Online checkout is not available for this selection yet. You can request assistance with this exact '.($hotel?'stay':'itinerary').'. No payment has been taken and no reservation has been made.</p><div class="onb-checkout-actions">';
+    echo '<section class="onb-checkout-card onb-checkout-availability"><span class="onb-kicker">BOOKING OPTIONS</span><h2>Request booking assistance</h2><p>Online checkout is not available for this selection yet. You can request assistance with this exact '.($hotel?'stay':'itinerary').'. No payment has been taken and no reservation has been made.</p><div class="onb-checkout-actions">';
     onbTravelQuote(($hotel?'Hotel':'Flight')." enquiry\n".($s['summary']??'').($hotel?"\n".($s['name']??''):"\n".onbTravelMoney($s['price']??null,'CAD')),'Request booking assistance');
     echo '<a class="onb-outline-link" href="?page='.($hotel?'hotels':'flights').'">Explore other options</a></div></section>';
     if($admin){
