@@ -58,7 +58,7 @@ function planForm($u):void{
 }
 function planReceipt():void{
  $r=$_SESSION['plan_receipt']??null;if(!$r){echo '<h1>Plan a Trip</h1><p>No recent request in this session.</p><a href="?page=plan_trip">Start a request</a>';return;}
- echo '<section class="plan-wrap"><span class="eyebrow">REQUEST RECEIVED</span><h1>Travel request received</h1><p>Reference: <strong>'.h($r['ref']).'</strong></p><p>'.h($r['destination']).' · '.h($r['date']).'</p><p>Our team will review your request and contact you with a personalized offer.</p><p>'.($r['mail']?'Your confirmation email has been submitted.':'Your request was saved, but the confirmation email could not be sent. Keep your reference and contact info@ournextboarding.com if needed.').'</p><a class="btn" href="?page=trips">Explore journeys</a></section>';
+ echo '<section class="plan-wrap"><span class="eyebrow">REQUEST RECEIVED</span><h1>Your next adventure is taking shape.</h1><p>Reference: <strong>'.h($r['ref']).'</strong></p><p>'.h($r['destination']).' · '.h($r['date']).'</p><p>Our team will review your request and contact you with a personalized offer.</p><p>'.($r['mail']?'Your confirmation email has been submitted.':'Your request was saved, but the confirmation email could not be sent. Keep your reference and contact info@ournextboarding.com if needed.').'</p><a class="btn" href="?page=trips">Explore journeys</a></section>';
 }
 function planVerified($u):bool{
  if(!$u||$u['role']!=='traveller')return false;

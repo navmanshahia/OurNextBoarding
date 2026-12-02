@@ -16,12 +16,15 @@ jobs:
           node --check public/app.js
           node --check public/plan.js
           node --check public/member-experience.js
+          node --check public/experience.js
       - name: Plan request and quote calculation checks
         run: php tests/plan-validation.php
       - name: Partner privilege calculation checks
         run: php tests/privileges-validation.php
       - name: Incentive calculation checks
         run: php tests/incentive-validation.php
+      - name: Customer experience checks
+        run: php tests/experience-validation.php
   incentive-integration:
     runs-on: ubuntu-latest
     services:
