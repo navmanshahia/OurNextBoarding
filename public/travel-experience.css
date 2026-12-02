@@ -1,0 +1,74 @@
+
+/* Editorial travel experience, scoped to the new guide and companion layouts. */
+.onb-destination-block,.onb-guide,.companion-space{min-width:0;color:#193e32}
+.onb-destination-block{margin:clamp(24px,5vw,60px) 0}
+.onb-story-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin:0 0 20px}
+.onb-story-heading h2,.onb-guide h2,.companion-space h1{font:400 clamp(26px,4vw,44px)/1.12 Georgia,serif;letter-spacing:-.025em;color:#173b30;margin:8px 0}
+.onb-destination-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+body main .onb-destination-card{display:flex;align-items:end;position:relative;isolation:isolate;min-height:285px;overflow:hidden;border-radius:14px;background:linear-gradient(145deg,#41634d,#102f25);color:white;text-decoration:none;border:1px solid #a88b5460;box-shadow:0 7px 22px #173b3011;transition:transform .3s,box-shadow .3s}
+.onb-destination-card img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.onb-destination-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#102f2508 10%,#102f25de 80%,#102f25)}
+.onb-destination-card:not(:has(img))::before{background:repeating-radial-gradient(ellipse at 85% 12%,#c6ad7030 0 1px,transparent 2px 34px)}
+.onb-destination-caption{width:100%;padding:25px}
+body main .onb-destination-caption :is(h3,p,strong){color:#fffaf0}
+.onb-destination-caption h3{font:400 clamp(26px,3vw,37px)/1.1 Georgia,serif;margin:9px 0}
+.onb-destination-caption span,.onb-destination-caption strong{font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.08em;color:#e8d2a2}
+.onb-destination-caption p{font-size:14px;margin:9px 0 14px}
+.onb-guide{max-width:1200px;margin:auto}
+body main .onb-guide .onb-guide-hero{display:grid;grid-template-columns:1fr minmax(0,1fr);gap:0;overflow:hidden;background:#173b30;color:#fffaf0;border-radius:18px;margin:18px 0 24px;padding:0;box-shadow:0 15px 32px #173b3014;min-height:300px}
+body main .onb-guide-hero:not(:has(img)){grid-template-columns:1fr;background:radial-gradient(ellipse at 100% 0,#436b51,#173b30 70%)}
+.onb-guide-hero>div{padding:clamp(24px,5vw,64px);align-self:center}
+body main .onb-guide-hero h1{font:400 clamp(42px,7vw,76px)/1.05 Georgia,serif;color:#fffaf0;margin:12px 0}
+body main .onb-guide-hero p{color:#e5eae3;line-height:1.65;font-size:16px}
+body main .onb-guide-hero .eyebrow{color:#e8d2a2}
+.onb-guide-hero img{width:100%;height:100%;min-height:280px;object-fit:cover}
+body main .onb-story-button{display:inline-block;background:#f2e5c7;color:#173b30;font-weight:600;padding:13px 19px;border-radius:7px;text-decoration:none;margin-top:10px}
+.onb-guide-info,.onb-guide-experiences,.onb-guide-tours{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:16px;margin:20px 0 32px}
+body main .onb-guide :is(.onb-guide-info,.onb-guide-experiences,.onb-guide-tours) article{background:#fffdf8;border:1px solid #e0dacd;border-radius:12px;padding:20px;min-width:0;margin:0}
+.onb-guide-info h2{font-size:25px}.onb-guide-experiences span{color:#947640;font:600 12px system-ui,sans-serif}
+.onb-guide-experiences h3,.onb-guide-tours h3{font:400 24px Georgia,serif;color:#173b30}
+.onb-guide-tours img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+.onb-guide-note{font-size:13px;color:#54665a}
+.companion-links{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+body main .companion-links a{padding:10px 13px;border:1px solid #d7ded5;border-radius:8px;background:#fffdf8;color:#173b30;font:600 13px system-ui,sans-serif;text-decoration:none}
+body main .companion-booking{margin:22px 0;background:#fffdf8;border:1px solid #dedace;border-radius:16px;padding:clamp(14px,2.5vw,25px);overflow:hidden}
+.companion-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);background:#173b30;border-radius:12px;overflow:hidden;color:#fffaf0;min-height:200px}
+.companion-hero:not(:has(img)){grid-template-columns:1fr;background:linear-gradient(135deg,#335d46,#173b30)}
+.companion-hero>div{padding:clamp(20px,4vw,38px)}
+body main .companion-hero :is(h2,p){color:#fffaf0}
+body main .companion-hero h2{font:400 clamp(28px,4vw,43px)/1.1 Georgia,serif;margin:12px 0}
+.companion-hero .eyebrow,.companion-countdown{color:#e9d2a1}
+.companion-countdown{display:block;font:400 clamp(24px,4vw,38px)/1.2 Georgia,serif;margin:18px 0 10px}
+.companion-hero img{width:100%;height:100%;object-fit:cover}
+.companion-metrics,.companion-arrangements{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:18px 0}
+.companion-metrics>div,.companion-arrangements>section{border:1px solid #e0dacd;border-radius:10px;padding:17px;min-width:0;background:#fff;margin:0}
+.companion-metrics small,.companion-metrics strong,.companion-metrics a{display:block}
+.companion-metrics strong{font-size:24px;color:#173b30;margin:8px 0}
+.companion-metrics progress{width:100%;accent-color:#9d854d;height:10px}
+.companion-arrangements h3{font:600 15px system-ui,sans-serif;margin:0 0 10px;color:#173b30}
+.companion-arrangements p,.companion-update p{font-size:14px;overflow-wrap:anywhere}
+.companion-itinerary>div,.companion-update{padding:12px 0;border-top:1px solid #e0dacd}
+.companion-update small{color:#53645b}
+body .journey-v2 .j-gallery .onb-gallery-open{top:12px;bottom:auto;right:12px;background:#fffaf0;color:#173b30;box-shadow:0 4px 12px #102f2533}
+body .journey-v2 .j-day{position:relative;border-bottom:1px solid #dcdad0}
+body .journey-v2 .j-day summary::after{content:none;display:none}
+body .journey-v2 .j-day summary::marker{content:""}
+.journey-v2 .j-num{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border:1px solid #b79b64;background:#f5efdf;border-radius:50%;color:#806632;font-weight:600}
+.onb-itinerary-chevron{margin-left:auto;margin-right:4px;width:9px;height:9px;flex:none;border-right:1.5px solid #173b30;border-bottom:1.5px solid #173b30;transform:rotate(45deg);transition:transform .22s}
+.j-day[open] .onb-itinerary-chevron{transform:rotate(225deg)}
+.j-day[open]>p{animation:onb-story-in .25s ease-out}
+.onb-photo-dialog{border:0;border-radius:12px;padding:12px;background:#142b23;color:white;width:min(94vw,1200px);max-width:none;max-height:92vh;box-shadow:0 22px 70px #0005}
+.onb-photo-dialog::backdrop{background:#081813ed}
+.onb-photo-dialog:not([open]){display:none}
+.onb-photo-dialog .photo-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0}
+.onb-photo-dialog .photo-controls button{width:auto;min-height:44px;padding:9px 15px;background:#f4efdf;color:#173b30;border:0;border-radius:7px;font:600 13px system-ui,sans-serif}
+.onb-photo-dialog img{width:100%;height:min(68vh,700px);display:block;object-fit:contain;background:#10231b;border-radius:6px}
+.onb-image-pending{background-color:#e5e9e0}
+.onb-image-pending img{opacity:.6}
+@keyframes onb-story-in{from{transform:translateY(6px);opacity:.85}to{transform:translateY(0);opacity:1}}
+@keyframes onb-passport-enter{from{transform:perspective(900px) rotateY(-5deg) translateY(4px)}to{transform:perspective(900px) rotateY(0) translateY(0)}}
+@media(prefers-reduced-motion:no-preference){.onb-guide-hero>div,.companion-hero>div{animation:onb-story-in .48s ease-out both}.member-passport .member-art img{animation:onb-passport-enter .65s ease-out both}.onb-image-pending{animation:onb-image-wait 1.1s ease-in-out infinite alternate}@keyframes onb-image-wait{from{background-color:#e5e9e0}to{background-color:#d5ddd2}}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){body main .onb-destination-card:hover{transform:perspective(900px) translateY(-4px) rotateX(1deg);box-shadow:0 14px 32px #173b3025}.onb-destination-card:hover img{transform:scale(1.045)}}
+@media(max-width:760px){body main .onb-guide .onb-guide-hero,.companion-hero{grid-template-columns:1fr}.onb-guide-hero img,.companion-hero img{height:230px;min-height:0}.onb-destination-card{min-height:245px}.onb-destination-caption{padding:20px}body .journey-v2 .j-book{position:static;display:block;box-shadow:none;border-radius:12px;margin:20px 0}body .journey-v2 .j-book :is(h2,.eyebrow,small,button){display:revert}body .journey-v2 .j-book a{margin:8px 0}.journey-v2 .j-layout{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){.onb-destination-card,.onb-destination-card img,.onb-guide-hero>div,.companion-hero>div,.onb-itinerary-chevron,.j-day[open]>p,.member-passport .member-art img,.onb-image-pending{animation:none!important;transition:none!important}body .onb-destination-card:hover{transform:none}}
+@media print{.onb-photo-dialog,.onb-gallery-open{display:none!important}}

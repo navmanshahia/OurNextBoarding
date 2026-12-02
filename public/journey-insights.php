@@ -44,7 +44,7 @@ function insightSource():string{
  $host=strtolower((string)parse_url($_SERVER['HTTP_REFERER']??'',PHP_URL_HOST));if(!$host||$host==='ournextboarding.com'||$host==='www.ournextboarding.com')return 'direct';if(preg_match('/(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com)$/D',$host))return 'search';if(preg_match('/(^|\.)(facebook\.com|instagram\.com|tiktok\.com|reddit\.com)$/D',$host))return 'social';return 'other';
 }
 function insightRecord(string $page,bool $admin):void{
- if($admin||($_SERVER['REQUEST_METHOD']??'')!=='GET'||!in_array($page,['home','trips','trip','plan_trip','flights','hotels','departures','contact','about','faq'],true)||($_SERVER['HTTP_DNT']??'')==='1'||($_SERVER['HTTP_SEC_GPC']??'')==='1')return;
+ if($admin||($_SERVER['REQUEST_METHOD']??'')!=='GET'||!in_array($page,['home','trips','trip','destinations','destination','plan_trip','flights','hotels','departures','contact','about','faq'],true)||($_SERVER['HTTP_DNT']??'')==='1'||($_SERVER['HTTP_SEC_GPC']??'')==='1')return;
  $ua=(string)($_SERVER['HTTP_USER_AGENT']??'');if(!$ua||preg_match('/bot|crawler|spider|preview|headless/i',$ua))return;$device=preg_match('/mobile|android|iphone|ipad/i',$ua)?'mobile':'desktop';
  $id=0;if(in_array($page,['trip','plan_trip'],true)){$id=max(0,(int)($_GET['id']??0));if($id&&!q('SELECT id FROM trips WHERE published=1 AND id=?',[$id])->fetchColumn())return;if($page==='trip'&&!$id)return;}
  $day=date('Y-m-d');$now=time();$new=($_SESSION['onb_web_day']??'')!==$day||$now-(int)($_SESSION['onb_web_last']??0)>1800;$source=$new?insightSource():($_SESSION['onb_web_source']??'direct');$sticky=$page==='plan_trip'&&($_GET['via']??'')==='sticky'?1:0;
